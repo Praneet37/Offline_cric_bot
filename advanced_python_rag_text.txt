@@ -1,0 +1,9 @@
+Retrieval-Augmented Generation (RAG) is a technique used to optimize the output of a Large Language Model (LLM) like Llama 3.2 by referencing a specific knowledge base outside of its initial training data.
+
+In your 'spr' project, the process follows these steps:
+1. Document Ingestion: Files are loaded from the 'docs' folder.
+2. Chunking: Large files are broken into segments (e.g., 1000 characters). This is vital because LLMs have a 'context window' limit.
+3. Embedding: The 'nomic-embed-text' model converts text into high-dimensional vectors (arrays of numbers).
+4. Vector Storage: ChromaDB stores these vectors.
+5. Similarity Search: When you ask a question, the system finds the 'nearest neighbor' vectors to your query's vector.
+6. Generation: The LLM receives the original question plus the retrieved text chunks to form a factual answer.
